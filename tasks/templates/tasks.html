@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% block content %}
+
+<main class="container">
+  <div class="row">
+    <div class="col-md-6 offset-md-3 mt-5">
+      <h1>tasks</h1>
+      <ul class="list-group">
+        {% for task in tasks %}
+        <a class="list-group-item" href="{% url 'task_detail' task.id %}">
+  
+          {% if task.important %}
+          <strong>{{task.title}}</strong>
+          {% else %} {{task.id}} {{task.title}} {% endif %}
+          <p>{{task.description}}</p>
+
+          {{task.datecompleted|date:'M j Y:i'}}
+        </a>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</main>
+
+{% endblock %}
